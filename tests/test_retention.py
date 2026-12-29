@@ -130,8 +130,8 @@ def test_drop_first_cohort_handles_one_row_and_empty_frames():
 def test_summary_names_the_dropped_month_only_when_one_is_dropped(tmp_path, monkeypatch):
     from cards.retention import run as mod
 
-    for skip, expected in ((True, True), (False, False)):
-        r = analyse(hand_made(), skip_first_cohort=skip)
+    results = [(analyse(hand_made(), skip_first_cohort=skip), expected) for skip, expected in ((True, True), (False, False))]
+    for r, expected in results:
         monkeypatch.setattr(mod, "HERE", tmp_path)
         mod.write_results(r)
         text = (tmp_path / "results" / "retention_summary.md").read_text(encoding="utf-8")
