@@ -46,8 +46,10 @@ def test_quality_pass_counts_each_kind_once(result):
 
 def test_cohort_sizes_and_retention_by_hand(result):
     sizes = dict(zip(pd.to_datetime(result["cohort_sizes"]["cohort"]).dt.strftime("%Y-%m"), result["cohort_sizes"]["customers"]))
-    assert sizes == {"2011-01": 2, "2011-02": 1}
-    m = result["matrix"]
+    assert sizes == {"2011-02": 1}
+    full = analyse(hand_made(), skip_first_cohort=False)
+    assert dict(zip(pd.to_datetime(full["cohort_sizes"]["cohort"]).dt.strftime("%Y-%m"), full["cohort_sizes"]["customers"])) == {"2011-01": 2, "2011-02": 1}
+    m = full["matrix"]
     assert m.loc["2011-01", 0] == 1.0
     assert m.loc["2011-01", 1] == 0.0  # nobody from January bought in February
     assert m.loc["2011-01", 2] == 0.5  # A came back in March
@@ -62,9 +64,12 @@ def test_average_retention_only_uses_cohorts_that_can_be_seen():
     assert 3 not in r["average"]
 
 
-def test_the_first_months_cohort_is_left_out_of_the_averages_by_default(result):
+def test_the_first_month_is_left_out_of_the_matrix_and_averages_by_default(result):
     # January holds everyone who was already a customer, so only the February cohort counts
     assert result["average"] == {1: 1.0}
+    assert list(result["matrix"].index) == ["2011-02"]
+    assert list(pd.to_datetime(result["cohort_sizes"]["cohort"]).dt.strftime("%Y-%m")) == ["2011-02"]
+    assert result["customers"] == 3  # everyone is still counted as a customer
 
 
 def test_a_month_is_partial_unless_the_data_reaches_its_last_day():
@@ -98,6 +103,8 @@ def test_committed_real_run_is_consistent():
     assert quality.sum() == 541_909  # every row of the public file got exactly one reason
     assert quality["kept"] == 392_692
     sizes = pd.read_csv(RESULTS / "cohort_sizes.csv")
-    assert sizes["customers"].sum() == 4_338
+    assert "2010-12-01" not in set(sizes["cohort"])
+    assert sizes["customers"].sum() == 4_338 - 885  # everyone except the December 2010 group
+    assert "2010-12" not in set(pd.read_csv(RESULTS / "cohort_retention.csv", index_col=0).index)
     segments = pd.read_csv(RESULTS / "segments_by_orders.csv")
     assert segments["customers"].sum() == 4_338
