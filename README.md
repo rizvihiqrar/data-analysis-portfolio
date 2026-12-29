@@ -1,8 +1,6 @@
-<div align="center">
+[![Data Analysis Portfolio: seven small projects, tests on every one](docs/assets/banner.svg)](cards)
 
 # Data Analysis Portfolio
-
-**Seven small data-analysis projects in SQL and Python. Each one has tests, and every number comes from a script in this repository.**
 
 [![CI](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml)
 ![Tests: 66](https://img.shields.io/badge/tests-66-brightgreen)
@@ -12,9 +10,20 @@
 ![Data: generated stand-in](https://img.shields.io/badge/data-generated%20stand--in-lightgrey)
 ![Data: public](https://img.shields.io/badge/data-public-blue)
 
-[1. Retail Sales](cards/retail_sales) · [2. Funnel](cards/funnel) · [3. A/B Test](cards/ab_test) · [4. Retention](cards/retention) · [5. Exec Dashboard](cards/exec_dashboard) · [6. Citi Bike](cards/citibike) · [7. NYC Taxi](cards/nyc_taxi) · [Run it](#run-it)
+Seven small data-analysis projects in SQL and Python. Each one asks a single question, checks the quality of its data first, answers in DuckDB, and proves the answer a second way. Every number comes from a script in this repository, and 66 tests run on every push (see [the seven cards](#the-seven-cards)).
 
-</div>
+**[Technical guide →](TECHNICAL.md)**
+
+## Start here
+
+- **What it is:** seven data-analysis cards, each with one question, one proof number, and tests.
+- **Open first:** [Retail Sales](cards/retail_sales), where 41 unbalanced orders become 0 after cleaning.
+- **Run it:** `pip install -r requirements.txt`, then `python -m pytest -q` (see [Run it](#run-it)).
+
+| | | | |
+|---|---|---|---|
+| [1. Retail Sales](cards/retail_sales) | [2. Funnel](cards/funnel) | [3. A/B Test](cards/ab_test) | [4. Retention](cards/retention) |
+| [5. Exec Dashboard](cards/exec_dashboard) | [6. Citi Bike](cards/citibike) | [7. NYC Taxi](cards/nyc_taxi) | [Run it](#run-it) |
 
 ## The seven cards
 
