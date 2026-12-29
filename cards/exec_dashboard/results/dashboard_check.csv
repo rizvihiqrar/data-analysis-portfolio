@@ -1,0 +1,29 @@
+figure,on the page,from the source file,match
+gross_sales,213870460.0000,213870460.0000,yes
+discounts,9410552.2000,9410552.2000,yes
+net_sales,204459907.8000,204459907.8000,yes
+profit,81367749.8000,81367749.8000,yes
+profit_margin,0.3980,0.3980,yes
+Net Sales By Segment: Channel Partners,40613071.35,40613071.35,yes
+Net Sales By Segment: Enterprise,36139837.30,36139837.30,yes
+Net Sales By Segment: Government,41156129.15,41156129.15,yes
+Net Sales By Segment: Midmarket,40840787.50,40840787.50,yes
+Net Sales By Segment: Small Business,45710082.50,45710082.50,yes
+Net Sales By Month: 2024-01,18478798.15,18478798.15,yes
+Net Sales By Month: 2024-02,16817284.35,16817284.35,yes
+Net Sales By Month: 2024-03,17447979.95,17447979.95,yes
+Net Sales By Month: 2024-04,16550771.25,16550771.25,yes
+Net Sales By Month: 2024-05,16899179.85,16899179.85,yes
+Net Sales By Month: 2024-06,16947802.90,16947802.90,yes
+Net Sales By Month: 2024-07,13286203.90,13286203.90,yes
+Net Sales By Month: 2024-08,13500392.70,13500392.70,yes
+Net Sales By Month: 2024-09,19700102.90,19700102.90,yes
+Net Sales By Month: 2024-10,25056098.50,25056098.50,yes
+Net Sales By Month: 2024-11,13071269.45,13071269.45,yes
+Net Sales By Month: 2024-12,16704023.90,16704023.90,yes
+Profit By Country: Canada,15663083.90,15663083.90,yes
+Profit By Country: France,18414256.70,18414256.70,yes
+Profit By Country: Germany,13889546.65,13889546.65,yes
+Profit By Country: Mexico,16522619.00,16522619.00,yes
+Profit By Country: United States,16878243.55,16878243.55,yes
+segment bars add up to net sales,204459907.80,204459907.8000,yes
