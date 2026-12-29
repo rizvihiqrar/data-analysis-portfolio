@@ -23,9 +23,18 @@ def load_raw(con, source):
         con.execute(f"create or replace table raw as select * from read_csv('{sql_path(source)}', header = true, all_varchar = true)")
 
 
+def drop_first_cohort(sizes):
+    """Remove the earliest cohort by date (not by position); returns the remaining frame and the dropped month."""
+    if sizes.empty:
+        return sizes, None
+    dates = pd.to_datetime(sizes["cohort"])
+    first = dates.min()
+    return sizes[dates != first].reset_index(drop=True), first.strftime("%B %Y")
+
+
 def analyse(source, skip_first_cohort=True):
     """`skip_first_cohort`: the first month of the file holds everyone who was already a customer, not new
-    customers, and it is partial data, so that month is left out of the matrix, the chart and the averages.
+    customers mixed with new ones, so that month is left out of the matrix, the chart and the averages.
     The customer total still counts everyone, and those customers are not mistaken for new ones later."""
     con = connect()
     load_raw(con, source)
@@ -41,8 +50,10 @@ def analyse(source, skip_first_cohort=True):
         con.execute(cohort_queries[name])
     sizes = con.execute(cohort_queries["cohort_sizes"]).fetchdf()
     out["customers"] = int(sizes["customers"].sum())
+    out["dropped_cohort"] = None
     if skip_first_cohort:
-        sizes = sizes.iloc[1:].reset_index(drop=True)
+        sizes, dropped = drop_first_cohort(sizes)
+        out["dropped_cohort"] = dropped
     out["cohort_sizes"] = sizes
     last = con.execute("select max(ts) from clean").fetchone()[0]
     # the last month is partial unless the data runs to its end
@@ -115,7 +126,9 @@ def write_results(r):
             lines.append(f"  - {reason}: {n:,}")
     lines += [
         f"- Customers: {r['customers']:,}; revenue kept: £{r['revenue']:,.2f}",
-        f"- Retention (average over new-customer cohorts that can be seen that far; December 2010 is left out because it holds every existing customer and is partial data; last full month {r['last_full_month']}): "
+        "- Retention (average over new-customer cohorts that can be seen that far"
+        + (f"; {r['dropped_cohort']} is left out because that cohort mixes customers who already existed with new ones" if r["dropped_cohort"] else "")
+        + f"; last full month {r['last_full_month']}): "
         + ", ".join(f"month {k}: {v:.1%}" for k, v in r["average"].items() if k in (1, 3, 6, 12)),
         "",
         "| Segment | Customers | Revenue (£) |",
