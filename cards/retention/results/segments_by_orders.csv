@@ -1,0 +1,4 @@
+segment,customers,revenue
+1 one-time (1 order),1493,613989.56
+2 repeat (2 to 4 orders),1731,1940750.02
+3 frequent (5 or more orders),1114,6332469.31
