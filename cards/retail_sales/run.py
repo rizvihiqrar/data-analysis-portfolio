@@ -49,7 +49,7 @@ def write_results(result):
     k = result["kpis"]
     import pandas as pd
 
-    pd.DataFrame([k]).to_csv(out / "kpis.csv", index=False)
+    pd.DataFrame([{**k, "orders": int(k["orders"]), "customers": int(k["customers"])}]).to_csv(out / "kpis.csv", index=False)
     result["by_category"].to_csv(out / "revenue_by_category.csv", index=False)
     result["by_city"].to_csv(out / "revenue_by_city.csv", index=False)
     result["by_month"].to_csv(out / "revenue_by_month.csv", index=False)

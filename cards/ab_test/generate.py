@@ -24,7 +24,7 @@ def make_experiment(seed=5, users=90_189, dirty=True):
     rounds = np.minimum(rng.geometric(0.02, users) - 1, 4000)
     frame = pd.DataFrame(
         {
-            "userid": rng.choice(10_000_000, users, replace=False) + 116,
+            "userid": rng.permutation(users) * 100 + 116,
             "version": version,
             "sum_gamerounds": rounds,
             "retention_1": day1,
@@ -32,7 +32,7 @@ def make_experiment(seed=5, users=90_189, dirty=True):
         }
     )
     if dirty:
-        dup = frame.sample(SEEDED["duplicate_users"], random_state=seed)
+        dup = frame.iloc[1:].sample(SEEDED["duplicate_users"], random_state=seed)  # row 0 gets the outlier below
         frame = pd.concat([frame, dup], ignore_index=True)
         frame.loc[0, "sum_gamerounds"] = 49_854
     return frame

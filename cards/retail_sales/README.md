@@ -19,4 +19,4 @@ Revenue $162,305.35 from 1,200 orders; the category totals add up to the same fi
 
 **Limits:** the data is invented, so the KPIs describe nothing real. Dedupe treats two lines with the same order, product, quantity and price as a repeat, which is right here because each order has one line per product.
 
-**Run it:** `python -m cards.retail_sales.run`. **Tests:** `tests/test_retail_sales.py` (7): a three-order table checked by hand, every seeded dirty row removed, balance before and after, totals equal to the generator's ground truth.
+**Run it:** `python -m cards.retail_sales.run`. **Tests:** `tests/test_retail_sales.py` (6): a three-order table checked by hand, every seeded dirty row removed, balance before and after, totals equal to the generator's ground truth.

@@ -14,7 +14,9 @@ Seven small data-analysis projects in SQL and Python, each with tests. Every num
 ```
 pip install -r requirements.txt
 python -m pytest -q
-python -m cards.retail_sales.run
+python -m cards.retail_sales.run   # card 1
+python -m cards.funnel.run         # card 2
+python -m cards.ab_test.run        # card 3
 ```
 
 CI runs the tests on every push. Tests use small made-up tables worked out by hand, plus seeded dirty rows, so they never need a download.
