@@ -55,10 +55,31 @@ def test_cohort_sizes_and_retention_by_hand(result):
     assert pd.isna(m.loc["2011-02", 2])  # April is not in the data yet
 
 
-def test_average_retention_only_uses_cohorts_that_can_be_seen(result):
-    assert result["average"][1] == pytest.approx(1 / 3, abs=1e-4)  # (0 * 2 + 1 * 1) / 3
-    assert result["average"][2] == 0.5  # only the January cohort is old enough
-    assert 3 not in result["average"]
+def test_average_retention_only_uses_cohorts_that_can_be_seen():
+    r = analyse(hand_made(), skip_first_cohort=False)
+    assert r["average"][1] == pytest.approx(1 / 3, abs=1e-4)  # (0 * 2 + 1 * 1) / 3
+    assert r["average"][2] == 0.5  # only the January cohort is old enough
+    assert 3 not in r["average"]
+
+
+def test_the_first_months_cohort_is_left_out_of_the_averages_by_default(result):
+    # January holds everyone who was already a customer, so only the February cohort counts
+    assert result["average"] == {1: 1.0}
+
+
+def test_a_month_is_partial_unless_the_data_reaches_its_last_day():
+    rows = hand_made()
+    rows = rows[rows["InvoiceDate"] < "2011-03-31"]  # the data now stops on 10 March
+    r = analyse(rows, skip_first_cohort=False)
+    assert r["last_full_month"] == "2011-02"
+    assert r["matrix"].loc["2011-01", 1] == 0.0
+    assert pd.isna(r["matrix"].loc["2011-01", 2])  # March is not finished
+
+
+def test_words_like_none_and_nan_are_not_treated_as_missing():
+    frame = pd.DataFrame([("1", "S", "None", 1, "2011-01-05 10:00:00", 1.0, "nan", "UK")], columns=COLUMNS)
+    q = dict(zip(analyse(frame)["quality"]["reason"], analyse(frame)["quality"]["rows"]))
+    assert q == {"kept": 1}
 
 
 def test_segments_and_totals_by_hand(result):

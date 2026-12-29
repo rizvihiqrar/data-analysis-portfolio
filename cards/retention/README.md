@@ -9,8 +9,8 @@
 2. Cohorts: each customer belongs to the month of their first purchase. For each cohort, count who bought again k months later.
 3. Segments: one-time, repeat (2 to 4 orders) and frequent (5 or more) customers, and United Kingdom against other countries.
 
-**Answer (see `results/retention_summary.md` and `cohort_retention.png`):** 4,338 customers. On average 23.6% of a cohort buys again the next month, 26.9% three months later and 28.7% six months later. The 1,114 frequent customers are 26% of customers and 71% of revenue.
+**Answer (see `results/retention_summary.md` and `cohort_retention.png`):** 4,338 customers. On average 19.9% of a cohort buys again the next month, 22.7% three months later and 25.1% six months later. The 1,114 frequent customers are 26% of customers and 71% of revenue.
 
-**Limits:** one shop and one year; the last month (December 2011) stops on the 9th, so it is left out of every retention figure; a customer who buys twice in one month counts once; the 25% of rows with no customer id cannot be followed, so they are out.
+**Limits:** the December 2010 cohort holds every customer who already existed (the file starts that month), so it is shown in the matrix but left out of the averages; one shop and one year; the last month (December 2011) stops on the 9th, so it is left out of every retention figure; a customer who buys twice in one month counts once; the 25% of rows with no customer id cannot be followed, so they are out.
 
-**Run it:** `python -m cards.retention.run` (downloads on first run). **Tests:** `tests/test_retention.py` (5): ten rows worked out by hand with one dirty row of each kind, cohort sizes, the retention matrix, averages that skip unseen months, segment totals, and a check that the committed real-run files still add up to 541,909 rows.
+**Run it:** `python -m cards.retention.run` (downloads on first run). **Tests:** `tests/test_retention.py` (8): ten rows worked out by hand with one dirty row of each kind, cohort sizes, the retention matrix, averages that skip unseen months, segment totals, the first month left out of averages, a month counted partial unless the data reaches its last day, and a check that the committed real-run files still add up to 541,909 rows.

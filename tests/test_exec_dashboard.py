@@ -2,7 +2,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
-import pytest
 
 from cards.exec_dashboard.build import compute, page
 from cards.exec_dashboard.check import check, totals_from_csv
@@ -77,21 +76,22 @@ def test_check_catches_a_wrong_bar_and_a_missing_bar(tmp_path):
     assert "segment bars add up to net sales" in bad
 
 
-def test_source_totals_use_exact_decimals():
+def test_source_totals_use_exact_decimals(tmp_path):
     # 0.1 + 0.2 style trouble: three rows of 0.10 must total exactly 0.30
-    frame = three_rows().iloc[:1].copy()
-    frame = pd.concat([frame.assign(gross_sales=0.10, discounts=0.0, cogs=0.0)] * 3)
-    import io
-
-    buffer = io.StringIO()
-    frame.to_csv(buffer, index=False)
-    path = Path(__file__).parent / "_tmp_decimals.csv"
-    path.write_text(buffer.getvalue(), encoding="utf-8")
-    try:
-        kpis, _ = totals_from_csv(path)
-    finally:
-        path.unlink()
+    frame = pd.concat([three_rows().iloc[:1].assign(gross_sales=0.10, discounts=0.0, cogs=0.0)] * 3)
+    path = tmp_path / "decimals.csv"
+    frame.to_csv(path, index=False)
+    kpis, _ = totals_from_csv(path)
     assert kpis["gross_sales"] == Decimal("0.30")
+
+
+def test_a_loss_making_country_still_gets_a_visible_bar_and_a_match(tmp_path):
+    frame = three_rows().copy()
+    frame.loc[1, ["gross_sales", "discounts", "cogs"]] = [100.0, 0.0, 900.0]  # France loses 800
+    csv_path, html_path = write(tmp_path, frame)
+    text = html_path.read_text(encoding="utf-8")
+    assert "width:-" not in text and 'class="bar neg"' in text
+    assert all(ok for *_, ok in check(csv_path, html_path))
 
 
 def test_every_kpi_has_a_one_line_meaning():

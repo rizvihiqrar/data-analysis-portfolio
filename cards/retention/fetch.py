@@ -22,17 +22,23 @@ def fetch(force=False):
         return CSV
     RAW.mkdir(parents=True, exist_ok=True)
     zip_path = RAW / "online_retail.zip"
+    if zip_path.exists() and not zipfile.is_zipfile(zip_path):
+        zip_path.unlink()  # a cut-off download from an earlier run
     if not zip_path.exists():
-        urllib.request.urlretrieve(URL, zip_path)
+        part = zip_path.with_suffix(".part")
+        urllib.request.urlretrieve(URL, part)
+        part.replace(zip_path)
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(RAW)
     import openpyxl
 
+    part_csv = CSV.with_suffix(".part")
     book = openpyxl.load_workbook(RAW / "Online Retail.xlsx", read_only=True)
-    with CSV.open("w", newline="", encoding="utf-8") as out:
+    with part_csv.open("w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
         for row in book.active.iter_rows(values_only=True):
             writer.writerow(["" if v is None else v for v in row])
+    part_csv.replace(CSV)  # only a finished file ever gets the final name
     return CSV
 
 

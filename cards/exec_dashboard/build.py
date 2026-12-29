@@ -33,15 +33,16 @@ def fmt(kind, value):
 
 
 def bars(frame, label_col, value_col, title):
-    top = float(frame[value_col].max())
+    top = float(frame[value_col].abs().max())
     rows = []
     for i, row in enumerate(frame.itertuples(index=False)):
         label, value = getattr(row, label_col), float(getattr(row, value_col))
-        width = 100 * value / top if top else 0
+        width = 100 * abs(value) / top if top else 0
+        sign = "-" if value < 0 else ""
         rows.append(
             f'<li><span class="label">{html.escape(str(label))}</span>'
-            f'<span class="bar" style="width:{width:.1f}%" role="img" aria-label="{html.escape(str(label))} ${value:,.2f}"></span>'
-            f'<span class="num" data-chart="{html.escape(title)}" data-label="{html.escape(str(label))}" data-value="{value:.2f}">${value:,.0f}</span></li>'
+            f'<span class="bar{" neg" if value < 0 else ""}" style="width:{width:.1f}%" role="img" aria-label="{html.escape(str(label))} {sign}${abs(value):,.2f}{" (a loss)" if value < 0 else ""}"></span>'
+            f'<span class="num" data-chart="{html.escape(title)}" data-label="{html.escape(str(label))}" data-value="{value:.2f}">{sign}${abs(value):,.0f}</span></li>'
         )
     return f'<section><h2>{html.escape(title)}</h2><ul class="chart">{"".join(rows)}</ul></section>'
 
@@ -64,7 +65,7 @@ h1{{margin-top:0}} .tiles{{display:grid;grid-template-columns:repeat(auto-fit,mi
 .tile,section{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}}
 .big{{font-size:1.6rem;font-weight:700;margin:4px 0}} .def{{font-size:.85rem;margin:0}}
 ul.chart{{list-style:none;padding:0;margin:0}} ul.chart li{{display:grid;grid-template-columns:130px 1fr 90px;gap:8px;align-items:center;min-height:32px}}
-.bar{{display:block;height:14px;background:var(--bar);border-radius:3px}} .num{{text-align:right;font-variant-numeric:tabular-nums}}
+.bar{{display:block;height:14px;background:var(--bar);border-radius:3px}} .bar.neg{{background:repeating-linear-gradient(45deg,var(--bar),var(--bar) 4px,transparent 4px,transparent 8px);border:1px solid var(--bar)}} .num{{text-align:right;font-variant-numeric:tabular-nums}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style></head><body>

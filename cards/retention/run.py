@@ -15,25 +15,17 @@ HERE = Path(__file__).parent
 MAX_K = 12
 
 
-def months_between(a, b):
-    return (b.year - a.year) * 12 + (b.month - a.month)
-
-
 def load_raw(con, source):
     if isinstance(source, pd.DataFrame):
-        con.register("_raw", source.astype(str).replace({"nan": "", "None": "", "NaT": ""}))
+        con.register("_raw", source.where(source.notna(), "").astype(str))
         con.execute("create or replace table raw as select * from _raw")
     else:
         con.execute(f"create or replace table raw as select * from read_csv('{Path(source).as_posix()}', header = true, all_varchar = true)")
 
 
-def run_all(con, path):
-    for name, sql in read_queries(path).items():
-        if name in ("typed", "reasons", "clean", "active", "first_month", "retention"):
-            con.execute(sql)
-
-
-def analyse(source):
+def analyse(source, skip_first_cohort=True):
+    """`skip_first_cohort`: the first month of the file holds everyone who was already a customer, not new
+    customers, so its cohort is left out of the averages (it still shows in the matrix)."""
     con = connect()
     load_raw(con, source)
     quality_sql = HERE / "quality.sql"
@@ -50,7 +42,7 @@ def analyse(source):
     out["cohort_sizes"] = sizes
     last = con.execute("select max(ts) from clean").fetchone()[0]
     # the last month is partial unless the data runs to its end
-    last_full = pd.Timestamp(last).to_period("M") if pd.Timestamp(last).day >= 28 else pd.Timestamp(last).to_period("M") - 1
+    last_full = pd.Timestamp(last).to_period("M") if pd.Timestamp(last).is_month_end else pd.Timestamp(last).to_period("M") - 1
     ret = con.execute("select cohort, k, active from retention").fetchdf()
     ret["cohort"] = pd.to_datetime(ret["cohort"])
     size_map = dict(zip(pd.to_datetime(sizes["cohort"]), sizes["customers"]))
@@ -68,7 +60,7 @@ def analyse(source):
     # weighted average retention at month k over the cohorts that can be observed that far
     avg = {}
     for k in range(1, MAX_K + 1):
-        cols = [c for c in cohorts if c.to_period("M") + k <= last_full]
+        cols = [c for c in cohorts[1 if skip_first_cohort else 0 :] if c.to_period("M") + k <= last_full]
         if cols:
             active = sum(matrix.loc[c.strftime("%Y-%m"), k] * size_map[c] for c in cols)
             avg[k] = round(float(active / sum(size_map[c] for c in cols)), 4)
@@ -120,7 +112,7 @@ def write_results(r):
             lines.append(f"  - {reason}: {n:,}")
     lines += [
         f"- Customers: {r['customers']:,}; revenue kept: £{r['revenue']:,.2f}",
-        f"- Retention (average over cohorts that can be seen that far; last full month {r['last_full_month']}): "
+        f"- Retention (average over new-customer cohorts that can be seen that far; the first month is left out because it holds every existing customer; last full month {r['last_full_month']}): "
         + ", ".join(f"month {k}: {v:.1%}" for k, v in r["average"].items() if k in (1, 3, 6, 12)),
         "",
         "| Segment | Customers | Revenue (£) |",

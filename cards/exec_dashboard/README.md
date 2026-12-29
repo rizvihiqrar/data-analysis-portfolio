@@ -14,4 +14,4 @@
 
 **Limits:** invented numbers; one year; no filters or drill-down on the page.
 
-**Run it:** `python -m cards.exec_dashboard.build` then `python -m cards.exec_dashboard.check`. **Tests:** `tests/test_exec_dashboard.py` (9): three rows worked out by hand, the check passing, and the check catching a wrong KPI, a wrong bar and a missing bar.
+**Run it:** `python -m cards.exec_dashboard.build` then `python -m cards.exec_dashboard.check`. **Tests:** `tests/test_exec_dashboard.py` (10): three rows worked out by hand, the check passing, the check catching a wrong KPI, a wrong bar and a missing bar, and a loss-making country still getting a visible bar.
