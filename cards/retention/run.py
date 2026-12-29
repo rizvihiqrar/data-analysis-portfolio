@@ -13,6 +13,7 @@ from common.db import connect, read_queries, sql_path
 
 HERE = Path(__file__).parent
 MAX_K = 12
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]  # fixed names, so the text does not depend on the locale
 
 
 def load_raw(con, source):
@@ -29,7 +30,7 @@ def drop_first_cohort(sizes):
         return sizes, None
     dates = pd.to_datetime(sizes["cohort"])
     first = dates.min()
-    return sizes[dates != first].reset_index(drop=True), first.strftime("%B %Y")
+    return sizes[dates != first].reset_index(drop=True), f"{MONTHS[first.month - 1]} {first.year}"
 
 
 def analyse(source, skip_first_cohort=True):
@@ -127,7 +128,7 @@ def write_results(r):
     lines += [
         f"- Customers: {r['customers']:,}; revenue kept: £{r['revenue']:,.2f}",
         "- Retention (average over new-customer cohorts that can be seen that far"
-        + (f"; {r['dropped_cohort']} is left out because that cohort mixes customers who already existed with new ones" if r["dropped_cohort"] else "")
+        + (f"; {r['dropped_cohort']} is left out because that cohort mixes customers who already existed with new ones, and the file cannot tell them apart" if r["dropped_cohort"] else "")
         + f"; last full month {r['last_full_month']}): "
         + ", ".join(f"month {k}: {v:.1%}" for k, v in r["average"].items() if k in (1, 3, 6, 12)),
         "",

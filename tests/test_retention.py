@@ -107,6 +107,7 @@ def test_committed_real_run_is_consistent():
     assert "2010-12-01" not in set(sizes["cohort"])
     assert sizes["customers"].sum() == 4_338 - 885  # everyone except the December 2010 group
     assert "2010-12" not in set(pd.read_csv(RESULTS / "cohort_retention.csv", index_col=0).index)
+    assert "December 2010 is left out" in (RESULTS / "retention_summary.md").read_text(encoding="utf-8")
     segments = pd.read_csv(RESULTS / "segments_by_orders.csv")
     assert segments["customers"].sum() == 4_338
 
@@ -126,15 +127,12 @@ def test_drop_first_cohort_handles_one_row_and_empty_frames():
     assert kept.empty and dropped is None
 
 
-def test_summary_names_the_dropped_month_only_when_one_is_dropped(tmp_path):
+def test_summary_names_the_dropped_month_only_when_one_is_dropped(tmp_path, monkeypatch):
     from cards.retention import run as mod
 
     for skip, expected in ((True, True), (False, False)):
         r = analyse(hand_made(), skip_first_cohort=skip)
-        mod.HERE, old = tmp_path, mod.HERE
-        try:
-            mod.write_results(r)
-        finally:
-            mod.HERE = old
+        monkeypatch.setattr(mod, "HERE", tmp_path)
+        mod.write_results(r)
         text = (tmp_path / "results" / "retention_summary.md").read_text(encoding="utf-8")
         assert ("January 2011 is left out" in text) is expected
