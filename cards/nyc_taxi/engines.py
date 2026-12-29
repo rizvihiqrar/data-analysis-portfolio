@@ -9,6 +9,8 @@ import time
 
 import duckdb
 
+from common.db import sql_path
+
 DATE_RANGE = ("2024-01-01", "2024-02-01")
 
 # Each row gets one reason, checked in this order, so the counts add up to the row count.
@@ -51,7 +53,7 @@ def sql_for(question, engine, src):
 
 def quality(con, parquet):
     return con.execute(
-        f"select {REASON_SQL} as reason, count(*) as rows from read_parquet('{parquet}') group by 1 "
+        f"select {REASON_SQL} as reason, count(*) as rows from read_parquet('{sql_path(parquet)}') group by 1 "
         "order by case reason when 'kept' then 0 else 1 end, rows desc"
     ).fetchdf()
 
@@ -59,17 +61,21 @@ def quality(con, parquet):
 def load_zones(con, zones_csv):
     con.execute(
         f"create or replace table zones as select LocationID as id, Borough as borough, Zone as zone "
-        f"from read_csv('{zones_csv}', header = true)"
+        f"from read_csv('{sql_path(zones_csv)}', header = true)"
     )
+
+
+def parquet_source(parquet):
+    return "read_parquet('" + sql_path(parquet) + "')"
 
 
 def duckdb_engines(parquet, zones_csv):
     """Return (connection, source for A, source for B). B's table is built here, so call timed(...) on it after."""
     con = duckdb.connect(":memory:")
     load_zones(con, zones_csv)
-    src_a = f"({CLEAN_SELECT.format(source=f'read_parquet({chr(39)}{parquet}{chr(39)})', reason=REASON_SQL)})"
+    src_a = f"({CLEAN_SELECT.format(source=parquet_source(parquet), reason=REASON_SQL)})"
     t0 = time.perf_counter()
-    con.execute(f"create or replace table clean_trips as {CLEAN_SELECT.format(source=f'read_parquet({chr(39)}{parquet}{chr(39)})', reason=REASON_SQL)}")
+    con.execute(f"create or replace table clean_trips as {CLEAN_SELECT.format(source=parquet_source(parquet), reason=REASON_SQL)}")
     load_seconds = time.perf_counter() - t0
     return con, src_a, "clean_trips", load_seconds
 

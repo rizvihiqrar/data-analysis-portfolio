@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from cards.citibike.check import check, source_figures
-from cards.citibike.run import analyse, busiest_hour, page, svg_map
+from cards.citibike.run import analyse, busiest_hour, map_note, page, svg_map, visible_stations
 
 COLUMNS = ["ride_id", "rideable_type", "started_at", "ended_at", "start_station_name", "start_station_id", "end_station_name", "end_station_id", "start_lat", "start_lng", "end_lat", "end_lng", "member_casual"]
 RESULTS = Path(__file__).resolve().parent.parent / "cards" / "citibike" / "results"
@@ -107,4 +107,14 @@ def test_committed_real_run_still_adds_up():
     assert quality.sum() == 50_661 and quality["kept"] == 49_217
     assert pd.read_csv(RESULTS / "trips_by_hour.csv")["trips"].sum() == 49_217
     assert pd.read_csv(RESULTS / "trips_by_day.csv")["trips"].sum() == 49_217
-    assert (RESULTS / "page_check.csv").read_text(encoding="utf-8").count(",NO") == 0
+    assert (pd.read_csv(RESULTS / "page_check.csv")["match"] == "yes").all()
+
+
+def test_far_off_stations_are_left_off_the_map_and_counted():
+    near = [(f"S{i}", 100 + i, 40.72 + i * 0.001, -74.04 + i * 0.001) for i in range(30)]
+    stations = pd.DataFrame(near + [("Far", 1, 40.76, -73.99)], columns=["station", "trips", "lat", "lng"])
+    inside, left_out = visible_stations(stations)
+    assert list(left_out["station"]) == ["Far"] and len(inside) == 30
+    assert svg_map(stations).count("<circle") == 30
+    assert "1 far-off stations with 1 trips" in map_note(stations)
+    assert map_note(inside) == "Every station is drawn."

@@ -30,6 +30,33 @@ def analyse(parquet, zones_csv, sqlite_path=SQLITE_PATH, repeats=3):
     db, sqlite_load = engines.sqlite_engine(con, Path(sqlite_path), zones_csv)
     out["sqlite_load_seconds"] = sqlite_load
     out["answers"], timings = {}, []
+    try:
+        _run_questions(con, db, src_a, src_b, repeats, out, timings)
+    finally:
+        db.close()
+    out["timings"] = pd.DataFrame(timings)
+    out["agree"] = {q: all(rows_close(next(iter(res.values())), other) for other in res.values()) for q, res in out["answers"].items()}
+    out["machine"] = f"{platform.system()} {platform.machine()}, {os.cpu_count()} logical processors, Python {platform.python_version()}"
+    return out
+
+
+def rows_close(a, b, tolerance=0.011):
+    """Two answers agree when every cell matches; numbers may differ by a rounding step (engines round averages differently)."""
+    if len(a) != len(b):
+        return False
+    for ra, rb in zip(a, b):
+        if len(ra) != len(rb):
+            return False
+        for x, y in zip(ra, rb):
+            if isinstance(x, float) or isinstance(y, float):
+                if abs(x - y) > tolerance:
+                    return False
+            elif x != y:
+                return False
+    return True
+
+
+def _run_questions(con, db, src_a, src_b, repeats, out, timings):
     for q in engines.QUESTIONS:
         results = {}
         for engine, label, run in (
@@ -41,11 +68,6 @@ def analyse(parquet, zones_csv, sqlite_path=SQLITE_PATH, repeats=3):
             results[label] = normalise(rows)
             timings.append({"question": q, "engine": label, "median_seconds": round(median, 4)})
         out["answers"][q] = results
-    db.close()
-    out["timings"] = pd.DataFrame(timings)
-    out["agree"] = {q: len({repr(v) for v in res.values()}) == 1 for q, res in out["answers"].items()}
-    out["machine"] = f"{platform.system()} {platform.machine()}, {os.cpu_count()} logical processors, Python {platform.python_version()}"
-    return out
 
 
 def write_results(r):

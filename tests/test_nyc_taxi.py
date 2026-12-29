@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from cards.nyc_taxi import engines
-from cards.nyc_taxi.run import analyse, normalise
+from cards.nyc_taxi.run import analyse, normalise, rows_close
 
 RESULTS = Path(__file__).resolve().parent.parent / "cards" / "nyc_taxi" / "results"
 
@@ -91,3 +91,26 @@ def test_committed_real_run_still_adds_up():
     assert len(timings) == 9 and (timings["median_seconds"] > 0).all()
     assert "same answers to every question: yes" in (RESULTS / "taxi_summary.md").read_text(encoding="utf-8")
     assert pd.read_csv(RESULTS / "q2_top_zones.csv")["trips"].is_monotonic_decreasing
+
+
+def test_answers_agree_when_they_differ_by_a_rounding_step_but_not_more():
+    assert rows_close([("a", 1, 25.58)], [("a", 1, 25.59)])
+    assert not rows_close([("a", 1, 25.58)], [("a", 1, 25.70)])
+    assert not rows_close([("a", 1, 25.58)], [("b", 1, 25.58)])
+    assert not rows_close([("a", 1, 25.58)], [("a", 1, 25.58), ("c", 2, 1.0)])
+
+
+def test_a_path_with_an_apostrophe_still_works(tmp_path):
+    folder = tmp_path / "O'Neil data"
+    folder.mkdir()
+    parquet, zones = folder / "trips.parquet", folder / "zones.csv"
+    con = duckdb.connect()
+    con.execute(
+        "create table t (tpep_pickup_datetime timestamp, tpep_dropoff_datetime timestamp, trip_distance double, "
+        "PULocationID integer, payment_type bigint, fare_amount double, tip_amount double, total_amount double)"
+    )
+    con.executemany("insert into t values (?,?,?,?,?,?,?,?)", TRIPS[:5])
+    con.execute(f"copy t to '{parquet.as_posix().replace(chr(39), chr(39) * 2)}' (format parquet)")
+    zones.write_text('"LocationID","Borough","Zone","service_zone"\n4,"Manhattan","Alphabet City","Yellow Zone"\n7,"Queens","Astoria","Boro Zone"\n', encoding="utf-8")
+    r = analyse(parquet, zones, sqlite_path=folder / "t.sqlite", repeats=1)
+    assert all(r["agree"].values())

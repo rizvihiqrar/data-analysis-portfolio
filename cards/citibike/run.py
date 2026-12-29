@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common.db import connect, read_queries
+from common.db import connect, read_queries, sql_path
 
 HERE = Path(__file__).parent
 
@@ -15,7 +15,7 @@ def load_raw(con, source):
         con.register("_raw", source.where(source.notna(), "").astype(str))
         con.execute("create or replace table raw as select * from _raw")
     else:
-        con.execute(f"create or replace table raw as select * from read_csv('{Path(source).as_posix()}', header = true, all_varchar = true)")
+        con.execute(f"create or replace table raw as select * from read_csv('{sql_path(source)}', header = true, all_varchar = true)")
 
 
 def analyse(source):
@@ -42,8 +42,21 @@ def hour_label(h):
     return f"{h % 12 or 12} {'a.m.' if h < 12 else 'p.m.'}"
 
 
+def visible_stations(stations):
+    """Stations inside the main cluster. A few far-off stations would squash everything else into a corner,
+    so the box is the 5th to 95th percentile of positions, widened by a tenth of its size."""
+    box = {}
+    for col in ("lat", "lng"):
+        lo, hi = stations[col].quantile(0.05), stations[col].quantile(0.95)
+        pad = (hi - lo) * 0.1
+        box[col] = (lo - pad, hi + pad)
+    inside = stations["lat"].between(*box["lat"]) & stations["lng"].between(*box["lng"])
+    return stations[inside], stations[~inside]
+
+
 def svg_map(stations, size=520):
     """A plain scatter of station positions; the size of a dot is the trips started there."""
+    stations, _ = visible_stations(stations)
     pad = 24
     lat_min, lat_max = stations["lat"].min(), stations["lat"].max()
     lng_min, lng_max = stations["lng"].min(), stations["lng"].max()
@@ -59,6 +72,13 @@ def svg_map(stations, size=520):
             f"<title>{html.escape(s.station)}: {s.trips:,} trips</title></circle>"
         )
     return f'<svg viewBox="0 0 {size} {size}" role="img" aria-label="Map of {len(stations)} stations; bigger dots started more trips" width="100%">{"".join(dots)}</svg>'
+
+
+def map_note(stations):
+    _, left_out = visible_stations(stations)
+    if left_out.empty:
+        return "Every station is drawn."
+    return f"{len(left_out)} far-off stations with {int(left_out['trips'].sum()):,} trips in all are left off the map so the main cluster stays readable."
 
 
 def page(r):
@@ -103,7 +123,7 @@ table{{width:100%;border-collapse:collapse}} th,td{{text-align:left;padding:6px;
 <div class="tile"><h3>Busiest Hour</h3><p class="big" data-kpi="busiest_hour" data-value="{hour}">{hour_label(hour)}</p><p>{hour_trips:,} trips started then</p></div>
 </div>
 <div class="grid">
-<section><h2>Where Trips Start</h2>{svg_map(r["stations"])}<p>Each dot is a station; a bigger dot means more trips started there. The table of the ten busiest is on the right.</p></section>
+<section><h2>Where Trips Start</h2>{svg_map(r["stations"])}<p>Each dot is a station; a bigger dot means more trips started there. {map_note(r["stations"])}</p></section>
 <section><h2>Ten Busiest Stations</h2><table><thead><tr><th scope="col">Station</th><th scope="col">Trips</th></tr></thead><tbody>{top_rows}</tbody></table></section>
 <section><h2>Trips By Hour</h2><ul class="chart">{hours}</ul></section>
 <section><h2>Trips By Day</h2><ul class="chart">{days}</ul></section>

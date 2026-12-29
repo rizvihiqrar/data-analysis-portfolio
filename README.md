@@ -10,7 +10,7 @@ Seven small data-analysis projects in SQL and Python, each with tests. Every num
 | [4. Customer Retention](cards/retention) | How many customers keep buying, month after month? | 4,338 customers; 19.9% buy again the next month; 149,217 of 541,909 rows removed first | Public (UC Irvine) |
 | [5. Executive Sales Dashboard](cards/exec_dashboard) | Do the five numbers on the page match the source file? | 28 of 28 figures match; net sales $204,459,907.80 | Made up |
 | [6. Citi Bike Operations](cards/citibike) | Where and when do bike trips happen? | 49,217 trips from 89 stations; busiest hour 5 p.m.; 69 of 69 page figures match an independent check | Public (Citi Bike) |
-| [7. NYC Taxi Analytics](cards/nyc_taxi) | How much faster is DuckDB than a plain database on 2.9 million trips? | 10 to 17 times faster than SQLite straight off the file, 69 to 267 times with the rows loaded; identical answers | Public (NYC TLC) |
+| [7. NYC Taxi Analytics](cards/nyc_taxi) | How much faster is DuckDB than a plain database on 2.9 million trips? | Query time only: DuckDB is 10 to 17 times faster than SQLite straight off the file and 69 to 267 times faster on a loaded table; identical answers | Public (NYC TLC) |
 
 ## Run it
 

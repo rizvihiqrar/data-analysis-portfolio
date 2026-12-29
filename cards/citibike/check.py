@@ -58,6 +58,7 @@ def source_figures(path):
         },
         "Trips By Hour": {str(h): n for h, n in by_hour.items()},
         "Trips By Day": dict(by_day),
+        # ties for a place are broken by name, the same order the SQL uses (trips, then station name)
         "Top Stations": dict(sorted(stations.items(), key=lambda kv: (-kv[1], kv[0]))[:10]),
         "dropped": dict(dropped),
     }

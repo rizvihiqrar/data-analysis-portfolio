@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common.db import connect, read_queries
+from common.db import connect, read_queries, sql_path
 
 HERE = Path(__file__).parent
 MAX_K = 12
@@ -20,7 +20,7 @@ def load_raw(con, source):
         con.register("_raw", source.where(source.notna(), "").astype(str))
         con.execute("create or replace table raw as select * from _raw")
     else:
-        con.execute(f"create or replace table raw as select * from read_csv('{Path(source).as_posix()}', header = true, all_varchar = true)")
+        con.execute(f"create or replace table raw as select * from read_csv('{sql_path(source)}', header = true, all_varchar = true)")
 
 
 def analyse(source, skip_first_cohort=True):
