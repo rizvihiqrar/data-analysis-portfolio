@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from cards.retention.run import analyse
+from cards.retention.run import analyse, drop_first_cohort
 
 COLUMNS = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"]
 RESULTS = Path(__file__).resolve().parent.parent / "cards" / "retention" / "results"
@@ -49,6 +49,7 @@ def test_cohort_sizes_and_retention_by_hand(result):
     assert sizes == {"2011-02": 1}
     full = analyse(hand_made(), skip_first_cohort=False)
     assert dict(zip(pd.to_datetime(full["cohort_sizes"]["cohort"]).dt.strftime("%Y-%m"), full["cohort_sizes"]["customers"])) == {"2011-01": 2, "2011-02": 1}
+    assert result["matrix"].loc["2011-02"].equals(full["matrix"].loc["2011-02"])
     m = full["matrix"]
     assert m.loc["2011-01", 0] == 1.0
     assert m.loc["2011-01", 1] == 0.0  # nobody from January bought in February
@@ -106,5 +107,32 @@ def test_committed_real_run_is_consistent():
     assert "2010-12-01" not in set(sizes["cohort"])
     assert sizes["customers"].sum() == 4_338 - 885  # everyone except the December 2010 group
     assert "2010-12" not in set(pd.read_csv(RESULTS / "cohort_retention.csv", index_col=0).index)
+    assert "December 2010 is left out" in (RESULTS / "retention_summary.md").read_text(encoding="utf-8")
     segments = pd.read_csv(RESULTS / "segments_by_orders.csv")
     assert segments["customers"].sum() == 4_338
+
+
+def test_drop_first_cohort_works_by_date_not_position():
+    sizes = pd.DataFrame({"cohort": ["2011-03-01", "2010-12-01", "2011-01-01"], "customers": [3, 9, 5]})
+    kept, dropped = drop_first_cohort(sizes)
+    assert dropped == "December 2010"
+    assert dict(zip(kept["cohort"], kept["customers"])) == {"2011-03-01": 3, "2011-01-01": 5}
+
+
+def test_drop_first_cohort_handles_one_row_and_empty_frames():
+    one = pd.DataFrame({"cohort": ["2011-01-01"], "customers": [4]})
+    kept, dropped = drop_first_cohort(one)
+    assert kept.empty and dropped == "January 2011"
+    kept, dropped = drop_first_cohort(one.iloc[0:0])
+    assert kept.empty and dropped is None
+
+
+def test_summary_names_the_dropped_month_only_when_one_is_dropped(tmp_path, monkeypatch):
+    from cards.retention import run as mod
+
+    results = [(analyse(hand_made(), skip_first_cohort=skip), expected) for skip, expected in ((True, True), (False, False))]
+    for r, expected in results:
+        monkeypatch.setattr(mod, "HERE", tmp_path)
+        mod.write_results(r)
+        text = (tmp_path / "results" / "retention_summary.md").read_text(encoding="utf-8")
+        assert ("January 2011 is left out" in text) is expected

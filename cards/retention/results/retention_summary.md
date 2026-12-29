@@ -8,7 +8,7 @@ Public Online Retail transactions (UC Irvine, CC BY 4.0): a UK gift shop, Decemb
   - repeated row: 5,192
   - bad quantity or price: 40
 - Customers: 4,338; revenue kept: £8,887,208.89
-- Retention (average over new-customer cohorts that can be seen that far; December 2010 is left out because it holds every existing customer and is partial data; last full month 2011-11): month 1: 19.9%, month 3: 22.7%, month 6: 25.1%
+- Retention (average over new-customer cohorts that can be seen that far; December 2010 is left out because that cohort mixes customers who already existed with new ones, and the file cannot tell them apart; last full month 2011-11): month 1: 19.9%, month 3: 22.7%, month 6: 25.1%
 
 | Segment | Customers | Revenue (£) |
 |---|---:|---:|
