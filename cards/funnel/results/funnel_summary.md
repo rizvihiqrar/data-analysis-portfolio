@@ -1,6 +1,6 @@
 # Funnel summary
 
-Made-up events for a web shop, with seeded tracking faults.
+Mock events for a web shop, with built-in tracking faults.
 
 - Events: 7,958 before removing repeats, 7,943 after
 - Sessions showing a step without the step before it: 50

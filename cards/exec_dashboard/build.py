@@ -70,7 +70,7 @@ ul.chart{{list-style:none;padding:0;margin:0}} ul.chart li{{display:grid;grid-te
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style></head><body>
 <h1>Executive Sales Dashboard</h1>
-<p>Made-up sales for one year. Every figure is computed in SQL from <code>financial_sample.csv</code> and checked against it by <code>check.py</code>. AI-drafted.</p>
+<p>Mock sales for one year. Every figure is computed in SQL from <code>financial_sample.csv</code> and checked against it by <code>check.py</code>. AI-drafted.</p>
 <div class="tiles">{"".join(tiles)}</div>
 <div class="grid">{bars(r["by_segment"], "segment", "net_sales", "Net Sales By Segment")}{bars(r["by_month"], "month", "net_sales", "Net Sales By Month")}{bars(r["by_country"], "country", "profit", "Profit By Country")}</div>
 </body></html>

@@ -61,7 +61,7 @@ def write_results(r):
     lines = [
         "# Funnel summary",
         "",
-        "Made-up events for a web shop, with seeded tracking faults.",
+        "Mock events for a web shop, with built-in tracking faults.",
         "",
         f"- Events: {r['events_before']:,} before removing repeats, {r['events_after']:,} after",
         f"- Sessions showing a step without the step before it: {len(r['skipped'])}",

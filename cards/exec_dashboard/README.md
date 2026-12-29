@@ -2,7 +2,7 @@
 
 **Question:** can a manager read five numbers on one page, and can I prove the page matches its source?
 
-**Data:** made up (`generate.py`, seed 21): 700 sales rows with segment, country, product, month, discount band and money in whole cents. It is not the Microsoft financial sample workbook the idea named.
+**Data:** mock (`generate.py`, seed 21): 700 sales rows with segment, country, product, month, discount band and money in whole cents. It is not the Microsoft financial sample workbook the idea named.
 
 **Not Power BI.** The idea asked for a Power BI dashboard. Power BI is a Windows desktop tool I cannot build or run here, so this card builds the dashboard as one self-contained HTML page (`results/dashboard.html`) from SQL. The check below does not depend on the tool, so the same check would work on a `.pbix` export.
 
@@ -12,6 +12,6 @@
 
 **Answer:** net sales $204,459,907.80, profit $81,367,749.80, a 39.8% margin.
 
-**Limits:** invented numbers; one year; no filters or drill-down on the page.
+**Limits:** mock numbers; one year; no filters or drill-down on the page.
 
 **Run it:** `python -m cards.exec_dashboard.build` then `python -m cards.exec_dashboard.check`. **Tests:** `tests/test_exec_dashboard.py` (10): three rows worked out by hand, the check passing, the check catching a wrong KPI, a wrong bar and a missing bar, and a loss-making country still getting a visible bar.
