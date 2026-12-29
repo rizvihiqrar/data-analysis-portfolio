@@ -1,6 +1,6 @@
 # Card 5: Executive Sales Dashboard
 
-[← All cards](../../README.md) · ![Data: Mock](https://img.shields.io/badge/data-mock-lightgrey) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+[← All cards](../../README.md)
 
 | Proof number | Data | Tests | Run it |
 |---|---|---|---|

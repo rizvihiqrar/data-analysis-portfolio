@@ -1,6 +1,6 @@
 # Card 1: Retail Sales Analysis
 
-[← All cards](../../README.md) · ![Data: Mock](https://img.shields.io/badge/data-mock-lightgrey) ![Tests: 6](https://img.shields.io/badge/tests-6-brightgreen)
+[← All cards](../../README.md)
 
 | Proof number | Data | Tests | Run it |
 |---|---|---|---|

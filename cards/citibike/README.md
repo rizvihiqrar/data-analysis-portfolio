@@ -1,6 +1,6 @@
 # Card 6: Citi Bike Operations Dashboard
 
-[← All cards](../../README.md) · ![Data: Public](https://img.shields.io/badge/data-public-blue) ![Tests: 11](https://img.shields.io/badge/tests-11-brightgreen)
+[← All cards](../../README.md)
 
 | Proof number | Data | Tests | Run it |
 |---|---|---|---|

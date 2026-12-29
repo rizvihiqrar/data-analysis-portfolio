@@ -1,6 +1,6 @@
 # Card 3: A/B Test Evaluation
 
-[← All cards](../../README.md) · ![Data: Generated stand-in](https://img.shields.io/badge/data-generated%20stand--in-lightgrey) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+[← All cards](../../README.md)
 
 | Proof number | Data | Tests | Run it |
 |---|---|---|---|
