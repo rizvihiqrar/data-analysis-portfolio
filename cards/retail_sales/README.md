@@ -1,0 +1,22 @@
+# Card 1: Retail Sales Analysis
+
+**Question:** after cleaning a messy shop database, do the books still balance, and what do the KPIs say?
+
+**Data:** made up (`generate.py`, seed 7): 300 customers, 1,200 orders, five linked tables. The clean data balances to the cent. The generator then adds 90 dirty rows on top: 40 messy city spellings, 25 repeated item lines, 15 lines with a zero or negative quantity, 10 lines for a product that does not exist.
+
+**What the SQL does** (`clean.sql`, `reconcile.sql`, `kpi.sql`, run in DuckDB):
+1. Check every order: stored total = sum of item lines = sum of payments (in whole cents).
+2. Clean: trim and fix city case, drop repeated lines, drop non-positive quantities, drop lines with an unknown product.
+3. Check again, then compute the KPIs.
+
+**Answer (see `results/kpi_summary.md`):**
+
+| | Before cleaning | After cleaning |
+|---|---:|---:|
+| Orders that do not balance | 41 | 0 |
+
+Revenue $162,305.35 from 1,200 orders; the category totals add up to the same figure. Average order $135.25. Kitchen is the top category.
+
+**Limits:** the data is invented, so the KPIs describe nothing real. Dedupe treats two lines with the same order, product, quantity and price as a repeat, which is right here because each order has one line per product.
+
+**Run it:** `python -m cards.retail_sales.run`. **Tests:** `tests/test_retail_sales.py` (7): a three-order table checked by hand, every seeded dirty row removed, balance before and after, totals equal to the generator's ground truth.
