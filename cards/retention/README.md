@@ -1,5 +1,11 @@
 # Card 4: Customer Retention Analysis
 
+[← All cards](../../README.md) · ![Data: Public](https://img.shields.io/badge/data-public-blue) ![Tests: 8](https://img.shields.io/badge/tests-8-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 4,338 customers; 19.9% buy again next month | Public | 8 | `python -m cards.retention.run` |
+
 **Question:** of the customers who buy in a given month, how many are still buying one, three and six months later?
 
 **Data: real and public.** The Online Retail file from the UC Irvine Machine Learning Repository (Chen, D., 2015, CC BY 4.0): 541,909 invoice lines from a UK online gift shop, December 2010 to December 2011. `fetch.py` downloads it (24 MB) into `data/raw/`, which git ignores; only the small result tables are committed.

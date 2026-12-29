@@ -1,5 +1,11 @@
 # Card 2: E-commerce Conversion Funnel
 
+[← All cards](../../README.md) · ![Data: Mock](https://img.shields.io/badge/data-mock-lightgrey) ![Tests: 7](https://img.shields.io/badge/tests-7-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 10.90% view to purchase; 50 of 50 skipped-step sessions found | Mock | 7 | `python -m cards.funnel.run` |
+
 **Question:** of the shoppers who view an item, how many add to cart, start checkout and buy, and can the counts be trusted?
 
 **Data:** mock (`generate.py`, seed 11): 5,000 web-shop sessions as an events table. Three tracking faults are built in: 30 sessions with a purchase but no checkout, 20 with an add-to-cart but no view, 15 repeated events. (The public Google Analytics sample on BigQuery needs a Google Cloud account, so this uses a mock copy, as the idea allowed.)

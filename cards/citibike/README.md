@@ -1,5 +1,11 @@
 # Card 6: Citi Bike Operations Dashboard
 
+[← All cards](../../README.md) · ![Data: Public](https://img.shields.io/badge/data-public-blue) ![Tests: 11](https://img.shields.io/badge/tests-11-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 49,217 trips from 89 stations; 69 of 69 figures match | Public | 11 | `python -m cards.citibike.run && python -m cards.citibike.check` |
+
 **Question:** where do bike trips start, how long are they, and when is the system busiest?
 
 **Data: real and public.** One month of Citi Bike trip records for Jersey City, January 2024 (50,661 rows), from the public system data at `s3.amazonaws.com/tripdata`. `fetch.py` downloads it (1.9 MB) into `data/raw/`, which git ignores. I used the Jersey City file because the New York City files are 370 MB or more a month; it is a real, complete slice of the same system.

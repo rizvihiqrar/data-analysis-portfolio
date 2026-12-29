@@ -1,5 +1,11 @@
 # Card 1: Retail Sales Analysis
 
+[← All cards](../../README.md) · ![Data: Mock](https://img.shields.io/badge/data-mock-lightgrey) ![Tests: 6](https://img.shields.io/badge/tests-6-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 41 unbalanced orders to 0 | Mock | 6 | `python -m cards.retail_sales.run` |
+
 **Question:** after cleaning a messy shop database, do the books still balance, and what do the KPIs say?
 
 **Data:** mock (`generate.py`, seed 7): 300 customers, 1,200 orders, five linked tables. The clean data balances to the cent. The generator then adds 90 dirty rows on top: 40 messy city spellings, 25 repeated item lines, 15 lines with a zero or negative quantity, 10 lines for a product that does not exist.

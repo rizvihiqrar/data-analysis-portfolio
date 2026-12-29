@@ -1,6 +1,24 @@
+<div align="center">
+
 # Data Analysis Portfolio
 
-Seven small data-analysis projects in SQL and Python, each with tests. Every number below comes from a script in this repository.
+**Seven small data-analysis projects in SQL and Python. Each one has tests, and every number comes from a script in this repository.**
+
+[![CI](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml)
+![Tests: 66](https://img.shields.io/badge/tests-66-brightgreen)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
+![SQL: DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000)
+![Data: mock](https://img.shields.io/badge/data-mock-lightgrey)
+![Data: generated stand-in](https://img.shields.io/badge/data-generated%20stand--in-lightgrey)
+![Data: public](https://img.shields.io/badge/data-public-blue)
+
+[1. Retail Sales](cards/retail_sales) · [2. Funnel](cards/funnel) · [3. A/B Test](cards/ab_test) · [4. Retention](cards/retention) · [5. Exec Dashboard](cards/exec_dashboard) · [6. Citi Bike](cards/citibike) · [7. NYC Taxi](cards/nyc_taxi) · [Run it](#run-it)
+
+</div>
+
+## The seven cards
+
+Each card asks one question, shows one proof number, and says plainly whether its data is mock, a generated stand-in, or a real public file.
 
 | Card | What it answers | Proof number | Data |
 |---|---|---|---|
@@ -11,6 +29,30 @@ Seven small data-analysis projects in SQL and Python, each with tests. Every num
 | [5. Exec Dashboard](cards/exec_dashboard) | Do the five numbers on the page match the source file? | 28 of 28 figures match; net sales $204,459,907.80 | Mock |
 | [6. Citi Bike](cards/citibike) | Where and when do bike trips happen? | 49,217 trips from 89 stations; busiest hour 5 p.m.; 69 of 69 page figures match an independent check | Public&nbsp;(Citi&nbsp;Bike) |
 | [7. NYC Taxi](cards/nyc_taxi) | How much faster is DuckDB than a plain database on 2.9 million trips? | Query time only: DuckDB is 10 to 17 times faster than SQLite straight off the file and 69 to 267 times faster on a loaded table; identical answers | Public&nbsp;(NYC&nbsp;TLC) |
+
+**Data labels:** *Mock* is a small table built by a script here, with dirty rows added on purpose. *Generated stand-in* is random data shaped like a real file that could not be downloaded. *Public* is a real file from the named source, never republished here.
+
+## How the cards fit
+
+Every card follows the same path: get the data, check its quality first, answer the question in SQL, then prove the answer with a second check.
+
+```mermaid
+flowchart LR
+    A["Data<br/>mock, stand-in, or public"] --> B["Quality pass<br/>every row gets one reason"]
+    B --> C["SQL answer<br/>DuckDB"]
+    C --> D["Independent check<br/>or hand-worked test"]
+    D --> E["Result tables<br/>committed in results/"]
+```
+
+<details>
+<summary><b>What each stage means</b></summary>
+
+- **Quality pass:** every row is kept or dropped for exactly one stated reason, so the counts add up to the file's row count.
+- **SQL answer:** the question is answered in DuckDB, with small tested Python functions where the maths is not SQL (card 3).
+- **Independent check:** cards 5 and 6 recompute the page's figures a second way, in plain Python, and compare them with the page.
+- **Tests:** small tables worked out by hand, with one dirty row of each kind, so no test needs a download.
+
+</details>
 
 ## Run it
 
@@ -29,5 +71,7 @@ python -m cards.nyc_taxi.run       # card 7 (downloads 48 MB)
 ```
 
 CI runs the tests on every push. Tests use small tables worked out by hand, with one dirty row of each kind, so they never need a download, even for cards 4, 6, and 7.
+
+---
 
 AI-drafted: Claude wrote the first version of this repository's code and text with me. I reviewed it, and every number comes from a script you can run.
