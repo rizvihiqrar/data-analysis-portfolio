@@ -75,7 +75,7 @@ def write_results(result):
             [
                 "# Retail KPI summary (one page)",
                 "",
-                "Made-up data, seeded dirty rows, cleaned with SQL in DuckDB.",
+                "Mock data, built-in dirty rows, cleaned with SQL in DuckDB.",
                 "",
                 f"- Revenue: ${k['revenue']:,.2f} from {int(k['orders']):,} orders and {int(k['customers']):,} customers",
                 f"- Average order value: ${k['avg_order_value']:,.2f}",

@@ -1,6 +1,6 @@
 # Retail KPI summary (one page)
 
-Made-up data, seeded dirty rows, cleaned with SQL in DuckDB.
+Mock data, built-in dirty rows, cleaned with SQL in DuckDB.
 
 - Revenue: $162,305.35 from 1,200 orders and 297 customers
 - Average order value: $135.25
