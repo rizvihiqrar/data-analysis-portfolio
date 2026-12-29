@@ -1,5 +1,11 @@
 # Card 3: A/B Test Evaluation
 
+[← All cards](../../README.md) · ![Data: Generated stand-in](https://img.shields.io/badge/data-generated%20stand--in-lightgrey) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 7-day retention -0.83 percentage points, p = 0.0013 (clear, but a small change) | Generated stand-in | 10 | `python -m cards.ab_test.run` |
+
 **Question:** moving the first gate in a mobile game from level 30 to level 40, does players coming back change?
 
 **Data: a generated stand-in, not the public file.** The public Cookie Cats dataset sits behind a Kaggle sign-in, so this card uses 90,189 generated players (seed 5) whose group sizes and retention rates are set close to the published ones. Every row is random. Nothing here is a finding about the real game or the real data. Twenty repeated players and one impossible round count (49,854) are built in.

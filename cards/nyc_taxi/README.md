@@ -1,5 +1,11 @@
 # Card 7: NYC Taxi Analytics
 
+[← All cards](../../README.md) · ![Data: Public](https://img.shields.io/badge/data-public-blue) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| DuckDB 10 to 17 times faster; identical answers | Public | 10 | `python -m cards.nyc_taxi.run` |
+
 **Question:** how much faster is a column-store engine (DuckDB) than a plain row-store database (SQLite) on three real questions about a few million taxi trips, and do they give the same answers?
 
 **Data: real and public.** NYC Taxi and Limousine Commission yellow taxi trips for January 2024: 2,964,624 rows in one 48 MB Parquet file, plus a 12 KB zone lookup. `fetch.py` downloads both into `data/raw/`, which git ignores.

@@ -1,5 +1,11 @@
 # Card 5: Executive Sales Dashboard
 
+[← All cards](../../README.md) · ![Data: Mock](https://img.shields.io/badge/data-mock-lightgrey) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+
+| Proof number | Data | Tests | Run it |
+|---|---|---|---|
+| 28 of 28 figures match | Mock | 10 | `python -m cards.exec_dashboard.build && python -m cards.exec_dashboard.check` |
+
 **Question:** can a manager read five numbers on one page, and can I prove the page matches its source?
 
 **Data:** mock (`generate.py`, seed 21): 700 sales rows with segment, country, product, month, discount band and money in whole cents. It is not the Microsoft financial sample workbook the idea named.
