@@ -25,7 +25,8 @@ def load_raw(con, source):
 
 def analyse(source, skip_first_cohort=True):
     """`skip_first_cohort`: the first month of the file holds everyone who was already a customer, not new
-    customers, so its cohort is left out of the averages (it still shows in the matrix)."""
+    customers, and it is partial data, so that month is left out of the matrix, the chart and the averages.
+    The customer total still counts everyone, and those customers are not mistaken for new ones later."""
     con = connect()
     load_raw(con, source)
     quality_sql = HERE / "quality.sql"
@@ -39,6 +40,9 @@ def analyse(source, skip_first_cohort=True):
     for name in ("active", "first_month", "retention"):
         con.execute(cohort_queries[name])
     sizes = con.execute(cohort_queries["cohort_sizes"]).fetchdf()
+    out["customers"] = int(sizes["customers"].sum())
+    if skip_first_cohort:
+        sizes = sizes.iloc[1:].reset_index(drop=True)
     out["cohort_sizes"] = sizes
     last = con.execute("select max(ts) from clean").fetchone()[0]
     # the last month is partial unless the data runs to its end
@@ -53,21 +57,20 @@ def analyse(source, skip_first_cohort=True):
             if c.to_period("M") + k <= last_full:
                 matrix.loc[c.strftime("%Y-%m"), k] = 0.0
     for row in ret.itertuples():
-        if row.k <= MAX_K and not np.isnan(matrix.loc[row.cohort.strftime("%Y-%m"), row.k]):
+        if row.cohort in size_map and row.k <= MAX_K and not np.isnan(matrix.loc[row.cohort.strftime("%Y-%m"), row.k]):
             matrix.loc[row.cohort.strftime("%Y-%m"), row.k] = row.active / size_map[row.cohort]
     out["matrix"] = matrix.round(4)
     out["last_full_month"] = str(last_full)
     # weighted average retention at month k over the cohorts that can be observed that far
     avg = {}
     for k in range(1, MAX_K + 1):
-        cols = [c for c in cohorts[1 if skip_first_cohort else 0 :] if c.to_period("M") + k <= last_full]
+        cols = [c for c in cohorts if c.to_period("M") + k <= last_full]
         if cols:
             active = sum(matrix.loc[c.strftime("%Y-%m"), k] * size_map[c] for c in cols)
             avg[k] = round(float(active / sum(size_map[c] for c in cols)), 4)
     out["average"] = avg
     out["frequency"] = con.execute(cohort_queries["frequency_segments"]).fetchdf()
     out["country"] = con.execute(cohort_queries["country_segments"]).fetchdf()
-    out["customers"] = int(sizes["customers"].sum())
     out["revenue"] = round(float(con.execute("select sum(amount) from clean").fetchone()[0]), 2)
     return out
 
@@ -112,7 +115,7 @@ def write_results(r):
             lines.append(f"  - {reason}: {n:,}")
     lines += [
         f"- Customers: {r['customers']:,}; revenue kept: £{r['revenue']:,.2f}",
-        f"- Retention (average over new-customer cohorts that can be seen that far; the first month is left out because it holds every existing customer; last full month {r['last_full_month']}): "
+        f"- Retention (average over new-customer cohorts that can be seen that far; December 2010 is left out because it holds every existing customer and is partial data; last full month {r['last_full_month']}): "
         + ", ".join(f"month {k}: {v:.1%}" for k, v in r["average"].items() if k in (1, 3, 6, 12)),
         "",
         "| Segment | Customers | Revenue (£) |",
