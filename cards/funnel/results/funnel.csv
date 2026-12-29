@@ -1,0 +1,5 @@
+n,step,sessions,step_conversion
+1,view_item,4980,
+2,add_to_cart,1530,0.3072
+3,begin_checkout,840,0.549
+4,purchase,543,0.6464
