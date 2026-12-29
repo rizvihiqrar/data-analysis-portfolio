@@ -1,6 +1,6 @@
 # Card 7: NYC Taxi Analytics
 
-[← All cards](../../README.md) · ![Data: Public](https://img.shields.io/badge/data-public-blue) ![Tests: 10](https://img.shields.io/badge/tests-10-brightgreen)
+[← All cards](../../README.md)
 
 | Proof number | Data | Tests | Run it |
 |---|---|---|---|

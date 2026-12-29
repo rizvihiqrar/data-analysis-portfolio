@@ -3,12 +3,7 @@
 # Data Analysis Portfolio
 
 [![CI](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml)
-![Tests: 66](https://img.shields.io/badge/tests-66-brightgreen)
-![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
-![SQL: DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000)
-![Data: mock](https://img.shields.io/badge/data-mock-lightgrey)
-![Data: generated stand-in](https://img.shields.io/badge/data-generated%20stand--in-lightgrey)
-![Data: public](https://img.shields.io/badge/data-public-blue)
+[![Tests: 66](https://img.shields.io/badge/tests-66-brightgreen)](TECHNICAL.md#tests-and-ci)
 
 Seven small data-analysis projects in SQL and Python. Each one asks a single question, checks the quality of its data first, answers in DuckDB, and proves the answer a second way. Every number comes from a script in this repository, and 66 tests run on every push (see [the seven cards](#the-seven-cards)).
 
