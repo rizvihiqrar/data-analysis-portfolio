@@ -9,7 +9,8 @@ Seven small data-analysis projects in SQL and Python, each with tests. Every num
 | [3. A/B Test Evaluation](cards/ab_test) | Did moving a game gate change player retention? | 7-day retention -0.83 points, p = 0.0013 | Generated stand-in |
 | [4. Customer Retention](cards/retention) | How many customers keep buying, month after month? | 4,338 customers; 19.9% buy again the next month; 149,217 of 541,909 rows removed first | Public (UC Irvine) |
 | [5. Executive Sales Dashboard](cards/exec_dashboard) | Do the five numbers on the page match the source file? | 28 of 28 figures match; net sales $204,459,907.80 | Made up |
-| 6 and 7 | Citi Bike operations and NYC taxi trips | Coming next | Public data |
+| [6. Citi Bike Operations](cards/citibike) | Where and when do bike trips happen? | 49,217 trips from 89 stations; busiest hour 5 p.m.; 69 of 69 page figures match an independent check | Public (Citi Bike) |
+| [7. NYC Taxi Analytics](cards/nyc_taxi) | How much faster is DuckDB than a plain database on 2.9 million trips? | 10 to 17 times faster than SQLite straight off the file, 69 to 267 times with the rows loaded; identical answers | Public (NYC TLC) |
 
 ## Run it
 
@@ -19,8 +20,12 @@ python -m pytest -q
 python -m cards.retail_sales.run   # card 1
 python -m cards.funnel.run         # card 2
 python -m cards.ab_test.run        # card 3
+python -m cards.retention.run      # card 4 (downloads 24 MB)
+python -m cards.exec_dashboard.build && python -m cards.exec_dashboard.check   # card 5
+python -m cards.citibike.run && python -m cards.citibike.check   # card 6 (downloads 1.9 MB)
+python -m cards.nyc_taxi.run       # card 7 (downloads 48 MB)
 ```
 
-CI runs the tests on every push. Tests use small made-up tables worked out by hand, plus seeded dirty rows, so they never need a download.
+CI runs the tests on every push. Tests use small tables worked out by hand, with one dirty row of each kind, so they never need a download. Cards 4, 6 and 7 use real public files (about 74 MB in all: Online Retail 24 MB, Citi Bike Jersey City 1.9 MB, NYC taxi 48 MB); each downloads its file on the first run into `data/raw/`, which git ignores, and only summary tables are committed.
 
 AI-drafted: Claude wrote the first version of this repository's code and text with me. I reviewed it, and every number comes from a script you can run.

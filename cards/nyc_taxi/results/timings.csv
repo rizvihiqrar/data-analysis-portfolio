@@ -1,0 +1,10 @@
+question,engine,median_seconds
+Q1 Average total fare by pickup hour,A DuckDB on the Parquet file,0.353
+Q1 Average total fare by pickup hour,B DuckDB on a loaded table,0.0222
+Q1 Average total fare by pickup hour,"C SQLite, plain table",5.9307
+Q2 Ten busiest pickup zones,A DuckDB on the Parquet file,0.8786
+Q2 Ten busiest pickup zones,B DuckDB on a loaded table,0.0787
+Q2 Ten busiest pickup zones,"C SQLite, plain table",8.8752
+Q3 Card tip share by trip distance,A DuckDB on the Parquet file,0.318
+Q3 Card tip share by trip distance,B DuckDB on a loaded table,0.0484
+Q3 Card tip share by trip distance,"C SQLite, plain table",3.3531
