@@ -1,0 +1,70 @@
+figure,on the page,from the source file,match
+trips,49217.0,49217,yes
+median_minutes,5.47,5.47,yes
+start_stations,89.0,89,yes
+busiest_hour,17.0,17,yes
+Trips By Hour: 0,504,504,yes
+Trips By Hour: 1,332,332,yes
+Trips By Hour: 10,2042,2042,yes
+Trips By Hour: 11,2229,2229,yes
+Trips By Hour: 12,2429,2429,yes
+Trips By Hour: 13,2489,2489,yes
+Trips By Hour: 14,2700,2700,yes
+Trips By Hour: 15,3049,3049,yes
+Trips By Hour: 16,3633,3633,yes
+Trips By Hour: 17,4857,4857,yes
+Trips By Hour: 18,4687,4687,yes
+Trips By Hour: 19,2986,2986,yes
+Trips By Hour: 2,264,264,yes
+Trips By Hour: 20,1927,1927,yes
+Trips By Hour: 21,1407,1407,yes
+Trips By Hour: 22,933,933,yes
+Trips By Hour: 23,683,683,yes
+Trips By Hour: 3,114,114,yes
+Trips By Hour: 4,186,186,yes
+Trips By Hour: 5,591,591,yes
+Trips By Hour: 6,1664,1664,yes
+Trips By Hour: 7,3145,3145,yes
+Trips By Hour: 8,3978,3978,yes
+Trips By Hour: 9,2388,2388,yes
+Trips By Day: 2024-01-01,1377,1377,yes
+Trips By Day: 2024-01-02,1873,1873,yes
+Trips By Day: 2024-01-03,2002,2002,yes
+Trips By Day: 2024-01-04,2015,2015,yes
+Trips By Day: 2024-01-05,1826,1826,yes
+Trips By Day: 2024-01-06,1218,1218,yes
+Trips By Day: 2024-01-07,880,880,yes
+Trips By Day: 2024-01-08,2021,2021,yes
+Trips By Day: 2024-01-09,1192,1192,yes
+Trips By Day: 2024-01-10,2043,2043,yes
+Trips By Day: 2024-01-11,2344,2344,yes
+Trips By Day: 2024-01-12,2149,2149,yes
+Trips By Day: 2024-01-13,1710,1710,yes
+Trips By Day: 2024-01-14,1377,1377,yes
+Trips By Day: 2024-01-15,1264,1264,yes
+Trips By Day: 2024-01-16,623,623,yes
+Trips By Day: 2024-01-17,1136,1136,yes
+Trips By Day: 2024-01-18,1380,1380,yes
+Trips By Day: 2024-01-19,1059,1059,yes
+Trips By Day: 2024-01-20,1031,1031,yes
+Trips By Day: 2024-01-21,875,875,yes
+Trips By Day: 2024-01-22,1674,1674,yes
+Trips By Day: 2024-01-23,1870,1870,yes
+Trips By Day: 2024-01-24,1650,1650,yes
+Trips By Day: 2024-01-25,1894,1894,yes
+Trips By Day: 2024-01-26,1785,1785,yes
+Trips By Day: 2024-01-27,2098,2098,yes
+Trips By Day: 2024-01-28,765,765,yes
+Trips By Day: 2024-01-29,1877,1877,yes
+Trips By Day: 2024-01-30,2112,2112,yes
+Trips By Day: 2024-01-31,2097,2097,yes
+Top Stations: 8 St & Washington St,991,991,yes
+Top Stations: Bergen Ave & Sip Ave,1292,1292,yes
+Top Stations: City Hall - Washington St & 1 St,1205,1205,yes
+Top Stations: Exchange Pl,966,966,yes
+Top Stations: Grove St PATH,2235,2235,yes
+Top Stations: Hamilton Park,1071,1071,yes
+Top Stations: Hoboken Terminal - Hudson St & Hudson Pl,1290,1290,yes
+Top Stations: Hoboken Terminal - River St & Hudson Pl,2649,2649,yes
+Top Stations: Newport PATH,1257,1257,yes
+Top Stations: River St & 1 St,1062,1062,yes

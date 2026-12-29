@@ -27,6 +27,11 @@ def run_sql_file(con, path):
             con.execute(statement)
 
 
+def sql_path(path):
+    """A file path made safe to put inside a SQL string literal."""
+    return Path(path).as_posix().replace("'", "''")
+
+
 def money(value):
     """Round to cents the same way everywhere."""
     return round(float(value) + 1e-9, 2)
