@@ -2,7 +2,7 @@
 
 [← Back to overview](README.md)
 
-How the seven cards are built, how to run them, where the data comes from, and what the limits are.
+How the eight cards are built, how to run them, where the data comes from, and what the limits are.
 
 ## Contents
 
@@ -38,8 +38,9 @@ Every card follows the same path: get the data, check its quality first, answer 
 | 5. Exec Dashboard | [cards/exec_dashboard](cards/exec_dashboard) | 10 |
 | 6. Citi Bike | [cards/citibike](cards/citibike) | 11 |
 | 7. NYC Taxi | [cards/nyc_taxi](cards/nyc_taxi) | 10 |
+| 8. Feedback Themes | [cards/feedback_themes](cards/feedback_themes) | 21 |
 
-The remaining test of the 66 is a smoke test in `tests/test_smoke.py`.
+The remaining test of the 88 is a smoke test in `tests/test_smoke.py`.
 
 ## Run it
 
@@ -55,6 +56,7 @@ python -m cards.retention.run
 python -m cards.exec_dashboard.build && python -m cards.exec_dashboard.check
 python -m cards.citibike.run && python -m cards.citibike.check
 python -m cards.nyc_taxi.run
+python -m cards.feedback_themes.run
 ```
 
 Pinned versions are in [requirements.txt](requirements.txt): DuckDB, pandas, NumPy, SciPy, matplotlib, openpyxl, and pytest.
@@ -63,7 +65,7 @@ Pinned versions are in [requirements.txt](requirements.txt): DuckDB, pandas, Num
 
 | Label | Meaning | Cards |
 |---|---|---|
-| Mock | A small table built by a script here, with dirty rows added on purpose | 1, 2, 5 |
+| Mock | A small table built by a script here, with dirty rows added on purpose | 1, 2, 5, 8 |
 | Generated stand-in | Random data shaped like a real file that could not be downloaded | 3 |
 | Public | A real file from the named source, never republished here | 4 (UC Irvine), 6 (Citi Bike), 7 (NYC TLC) |
 

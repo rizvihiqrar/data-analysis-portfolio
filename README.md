@@ -1,26 +1,26 @@
-[![Data Analysis Portfolio: seven small projects, tests on every one](docs/assets/banner.svg)](cards)
+[![Data Analysis Portfolio: eight small projects, tests on every one](docs/assets/banner.svg)](cards)
 
 # Data Analysis Portfolio
 
 [![CI](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rizvihiqrar/data-analysis-portfolio/actions/workflows/ci.yml)
-[![Tests: 66](https://img.shields.io/badge/tests-66-brightgreen)](TECHNICAL.md#tests-and-ci)
+[![Tests: 88](https://img.shields.io/badge/tests-88-brightgreen)](TECHNICAL.md#tests-and-ci)
 
-Seven small data-analysis projects in SQL and Python. Each one asks a single question, checks the quality of its data first, answers in DuckDB, and proves the answer a second way. Every number comes from a script in this repository, and 66 tests run on every push (see [the seven cards](#the-seven-cards)).
+Eight small data-analysis projects in SQL and Python. Each one asks a single question, checks the quality of its data first, answers in DuckDB, and proves the answer a second way. Every number comes from a script in this repository, and 88 tests run on every push (see [the eight cards](#the-eight-cards)).
 
 **[Technical guide →](TECHNICAL.md)**
 
 ## Start here
 
-- **What it is:** seven data-analysis cards, each with one question, one proof number, and tests.
+- **What it is:** eight data-analysis cards, each with one question, one proof number, and tests.
 - **Open first:** [Retail Sales](cards/retail_sales), where 41 unbalanced orders become 0 after cleaning.
 - **Run it:** `pip install -r requirements.txt`, then `python -m pytest -q` (see [Run it](#run-it)).
 
 | | | | |
 |---|---|---|---|
 | [1. Retail Sales](cards/retail_sales) | [2. Funnel](cards/funnel) | [3. A/B Test](cards/ab_test) | [4. Retention](cards/retention) |
-| [5. Exec Dashboard](cards/exec_dashboard) | [6. Citi Bike](cards/citibike) | [7. NYC Taxi](cards/nyc_taxi) | [Run it](#run-it) |
+| [5. Exec Dashboard](cards/exec_dashboard) | [6. Citi Bike](cards/citibike) | [7. NYC Taxi](cards/nyc_taxi) | [8. Feedback Themes](cards/feedback_themes) |
 
-## The seven cards
+## The eight cards
 
 Each card asks one question, shows one proof number, and says plainly whether its data is mock, a generated stand-in, or a real public file.
 
@@ -33,6 +33,7 @@ Each card asks one question, shows one proof number, and says plainly whether it
 | [5. Exec Dashboard](cards/exec_dashboard) | Do the five numbers on the page match the source file? | 28 of 28 figures match; net sales $204,459,907.80 | Mock |
 | [6. Citi Bike](cards/citibike) | Where and when do bike trips happen? | 49,217 trips from 89 stations; busiest hour 5 p.m.; 69 of 69 page figures match an independent check | Public&nbsp;(Citi&nbsp;Bike) |
 | [7. NYC Taxi](cards/nyc_taxi) | How much faster is DuckDB than a plain database on 2.9 million trips? | Query time only: DuckDB is 10 to 17 times faster than SQLite straight off the file and 69 to 267 times faster on a loaded table; identical answers | Public&nbsp;(NYC&nbsp;TLC) |
+| [8. Feedback Themes](cards/feedback_themes) | Can an AI grouping of customer comments be trusted: every comment once, every theme on the list, every quote real? | 240 of 240 comments assigned once to a listed theme (231 agree with the answer key); 20 of 20 built-in faults found | Mock |
 
 **Data labels:** *Mock* is a small table built by a script here, with dirty rows added on purpose. *Generated stand-in* is random data shaped like a real file that could not be downloaded. *Public* is a real file from the named source, never republished here.
 
@@ -72,6 +73,7 @@ python -m cards.retention.run      # card 4 (downloads 24 MB)
 python -m cards.exec_dashboard.build && python -m cards.exec_dashboard.check   # card 5
 python -m cards.citibike.run && python -m cards.citibike.check   # card 6 (downloads 1.9 MB)
 python -m cards.nyc_taxi.run       # card 7 (downloads 48 MB)
+python -m cards.feedback_themes.run   # card 8
 ```
 
 CI runs the tests on every push. Tests use small tables worked out by hand, with one dirty row of each kind, so they never need a download, even for cards 4, 6, and 7.
