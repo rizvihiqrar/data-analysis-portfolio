@@ -1,0 +1,21 @@
+problem,comment_id,detail
+not assigned,c019,
+not assigned,c020,
+not assigned,c022,
+not assigned,c023,
+not assigned,c024,
+not assigned,c025,
+assigned twice,c056,Reminders + Search
+assigned twice,c057,Reminders + Speed
+assigned twice,c058,Reminders + Sync
+unknown comment,c999,Sync
+unknown comment,c1000,Pricing
+theme not on the list,c116,Pricing worries
+theme not on the list,c117,Pricing worries
+theme not on the list,c118,Billing
+theme not on the list,c119,UI
+theme not on the list,c121,UI
+quote not word for word,,Pricing: Update: I could not find where to cancel my always
+quote not word for word,,"Reminders: Not sure if it is just me, but The free plan stops at always"
+quote not word for word,,Sharing: Please fix this: Everyone on a shared list sees my always
+quote not word for word,,"Sync: Not sure if it is just me, but Tasks I add on my phone always"
