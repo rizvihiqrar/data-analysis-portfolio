@@ -38,7 +38,7 @@ Every card follows the same path: get the data, check its quality first, answer 
 | 5. Exec Dashboard | [cards/exec_dashboard](cards/exec_dashboard) | 10 |
 | 6. Citi Bike | [cards/citibike](cards/citibike) | 11 |
 | 7. NYC Taxi | [cards/nyc_taxi](cards/nyc_taxi) | 10 |
-| 8. Feedback Themes | [cards/feedback_themes](cards/feedback_themes) | 21 |
+| 8. Feedback Themes | [cards/feedback_themes](cards/feedback_themes) | 22 |
 
 The remaining test of the 88 is a smoke test in `tests/test_smoke.py`.
 
